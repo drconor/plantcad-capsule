@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -ex
+
+source /opt/conda/etc/profile.d/conda.sh
+
+conda activate genomics_env
+
+#check conda-installed packages are available
+fastqc --help
+samtools --help
+bedtools --help
+bcftools --help
+seqtk
+
+

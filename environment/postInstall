@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -e
+wget https://raw.githubusercontent.com/drconor/test_conda_env/refs/heads/main/genomics-env.yml && \
+conda env create -n genomics_env --file genomics-env.yml && \
+conda clean -a -y

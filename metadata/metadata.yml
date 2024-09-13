@@ -1,0 +1,6 @@
+metadata_version: 1
+name: Create and activate a conda env in a RR
+description: The purpose of this capsule is to illustrate how users can create and
+  activate a conda environment, and then activate it during a RR.
+authors:
+- name: Conor Mohan
