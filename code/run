@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-set -ex
+set -euo pipefail
 
+# Activate the PlantCAD conda environment
 source /opt/conda/etc/profile.d/conda.sh
-
 conda activate PlantCAD
 
+# Run test.py
+python test.py
