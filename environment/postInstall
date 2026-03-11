@@ -1,5 +1,18 @@
 #!/usr/bin/env bash
 set -e
-wget https://raw.githubusercontent.com/drconor/test_conda_env/refs/heads/main/genomics-env.yml && \
-conda env create -n genomics_env --file genomics-env.yml && \
-conda clean -a -y
+git clone https://github.com/kuleshov-group/PlantCaduceus.git
+cd PlantCaduceus
+
+# Create conda environment
+echo "Creating PlantCAD conda environment"
+conda create -n PlantCAD python=3.11 --yes
+
+echo "Installing requirements.txt"
+conda run -n PlantCAD pip install -r requirements.txt
+
+echo "Checking torch CUDA"
+conda run -n PlantCAD python -c "import torch; print('CUDA available:', torch.cuda.is_available())"
+
+echo "Installing mamba-ssm with CUDA support"
+conda run -n PlantCAD pip install mamba-ssm==2.2.4 causal-conv1d==1.5.0.post8 --no-build-isolation
+
